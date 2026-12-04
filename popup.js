@@ -235,6 +235,7 @@ function render() {
     cb.addEventListener("change", () => {
       if (cb.checked) state.selected.add(tab.id);
       else state.selected.delete(tab.id);
+      document.getElementById("select-all").checked = state.selected.size === state.matches.length;
       updateCloseButton();
     });
 

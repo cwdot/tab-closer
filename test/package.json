@@ -1,0 +1,17 @@
+{
+  "name": "tab-closer-e2e",
+  "packageManager": "pnpm@12.4.1",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Playwright tests for the popup, run in Firefox against a faked WebExtension API.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.0.0",
+    "typescript": "^6.0.0"
+  }
+}

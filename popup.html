@@ -5,6 +5,10 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
+  <div class="actions">
+    <button id="close-btn" disabled>Close selected</button>
+  </div>
+
   <nav class="tabs" role="tablist">
     <button class="tab" data-mode="domain" role="tab">Domain</button>
     <button class="tab" data-mode="duplicates" role="tab">Duplicates</button>
@@ -78,10 +82,6 @@
     </div>
     <ul id="preview-list"></ul>
   </div>
-
-  <footer>
-    <button id="close-btn" disabled>Close selected</button>
-  </footer>
 
   <script src="popup.js"></script>
 </body>

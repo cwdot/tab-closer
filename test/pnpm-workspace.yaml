@@ -1,0 +1,4 @@
+# pnpm's supply-chain policy floor, in minutes. Matches the renovate web
+# preset (npm.minimumReleaseAge: 3 days), so a lockfile renovate resolves
+# also installs locally and in CI.
+minimumReleaseAge: 4320
