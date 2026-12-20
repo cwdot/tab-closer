@@ -70,3 +70,25 @@ browser.menus.onClicked.addListener(async (info, tab) => {
     await openWithFilter(buildFilterFromTab(tabEntry.mode, tab));
   }
 });
+
+// Tracked by ID because tabs.query() can still return a tab while its onRemoved fires.
+const openTabs = new Set();
+
+function updateBadge() {
+  browser.browserAction.setBadgeText({ text: String(openTabs.size) });
+}
+
+browser.tabs.onCreated.addListener(tab => {
+  openTabs.add(tab.id);
+  updateBadge();
+});
+
+browser.tabs.onRemoved.addListener(tabId => {
+  openTabs.delete(tabId);
+  updateBadge();
+});
+
+browser.tabs.query({}).then(tabs => {
+  for (const tab of tabs) openTabs.add(tab.id);
+  updateBadge();
+});

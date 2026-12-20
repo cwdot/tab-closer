@@ -10,6 +10,7 @@ A Firefox extension for closing tabs in bulk — by domain, title, age, or dupli
 - **Duplicates** — group by exact URL, URL ignoring query/hash, or title. Keeps the most recently used tab in each group.
 - **Preview before closing** — every match is listed with favicon, title, and URL. Uncheck any tab to spare it.
 - **Saved presets** — save a configured filter under a name; load or delete from the dropdown.
+- **Tab count badge** — the toolbar icon shows the number of open tabs across all windows, including pinned.
 - **Right-click menus**:
   - On the toolbar icon: jump to a specific filter mode.
   - On any tab: pre-populate a filter from that tab (its domain, title, age, or duplicates of it).
@@ -63,7 +64,7 @@ Validates `manifest.json`.
 manifest.json           extension manifest (MV2)
 popup.html / .css       toolbar popup UI
 popup.js                filter logic, preview, presets, top-domains list
-background.js           toolbar + tab context menus, popup pre-fill via storage
+background.js           toolbar + tab context menus, popup pre-fill via storage, tab count badge
 icons/icon.svg          toolbar icon
 scripts/package.sh      build script
 Makefile                build / lint / clean targets
